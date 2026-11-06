@@ -356,6 +356,7 @@ error because the composite flag already defines the second level.
 | `-spinpol` / `spin_polarized` | open-shell spin-polarized tblite calculation |
 | `-mult <2S+1>` | spin multiplicity, stored internally as `uhf = 2S+1-1` |
 | `efield` (TOML) | external electric field vector for tblite |
+| `--acc` / `accuracy` (TOML) | SCF accuracy of tblite levels, as a number or `loose`/`normal`/`tight`/`vtight` |
 | `ceh_guess` (TOML/CLI) | use CEH charges as the initial guess for GFN-FF / tblite |
 | `gxtb` (TOML) | select g-xTB, via tblite or via an `xtb` system call |
 

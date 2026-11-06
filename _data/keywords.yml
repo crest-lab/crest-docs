@@ -322,6 +322,16 @@ leveloftheory:
       Apply a homogeneous external electric field in V/Å along the *x*, *y*, *z* axes.
       Equivalent to `efield = [Ex, Ey, Ez]` in the TOML `[[calculation.level]]` block.
 
+  - subheader: "<br>**SCF accuracy**"
+
+  - cmd: "--acc <REAL|PRESET>"
+    descript: >
+      <span class='label label-green'>CREST 3.1</span>
+      SCF accuracy of all tblite levels, given as in `xtb` as a multiplier of the default
+      convergence thresholds (smaller is tighter, from 1e-4 to 1e3; default 1.0), or as one of the
+      presets `loose` (10), `normal` (1), `tight` (0.1) and `vtight` (0.01).
+      Overrides the `accuracy` key of the TOML `[[calculation.level]]` blocks.
+
   - subheader: <br>**Implicit solvation**
     
   - cmd: --gbsa <SOLVENT> 

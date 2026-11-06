@@ -282,6 +282,14 @@ calclevel:
        optimizations. Specify as a *list of three reals* `[Ex, Ey, Ez]` in V/Å.
        Example: `efield = [0.0, 0.0, 0.05]`
 
+   - key: accuracy
+     descript: >
+       <span class='label label-green'>CREST 3.1</span>
+       SCF accuracy of a tblite level, as in `xtb` a multiplier of the default convergence
+       thresholds (smaller is tighter, from 1e-4 to 1e3; default 1.0).
+       Specify as a *real* or as one of the *strings* `"loose"` (10), `"normal"` (1),
+       `"tight"` (0.1) and `"vtight"` (0.01). The CLI flag `--acc` overrides it.
+
    - key: ceh_guess
      descript: >
        <span class='label label-green'>CREST 3.1</span>

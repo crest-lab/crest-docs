@@ -34,6 +34,8 @@ longer call the `xtb` binary, except in the `-legacy` mode.
 
 {% include important.html content="<code>crest struc.xyz</code> without a runtype no longer starts an iMTD-GC conformer search. It stops and lists the available runtypes, so a search has to be requested explicitly with <code>--imtdgc</code> (or <code>runtype = &quot;imtd-gc&quot;</code>). The search-mode flags <code>--quick</code>, <code>--squick</code>, <code>--mquick</code> and <code>--nci</code> still imply iMTD-GC." %}
 
+{% include important.html content="The input structure has to be given explicitly, as the first argument or with the <code>input</code> key of a TOML file. A <code>coord</code> file in the working directory is no longer picked up automatically; use <code>crest coord ...</code> instead. Previously, a command starting with a flag, such as <code>crest --gfnff --entropy</code>, read <code>coord</code> and silently ignored that first flag." %}
+
 The sections most relevant for everyday use come first.
 {: .text-justify }
 

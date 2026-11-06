@@ -23,8 +23,8 @@ CREST is usually invoked via command line, and requires only a coordinate input 
 ```
 
 Examples for atomic coordinate input formats can be found on the [**File Formats** {{site.data.icons.book}}]({{site.baseurl}}/page/documentation/coords.html) page.
-If no file is given as `[INPUT]`, then CREST automatically searches for a file called `coord` in the **.coord** format.
-Usually, either must be present. 
+The input file has to be given explicitly, either as `[INPUT]` or with the `input` key of a TOML file.
+Since CREST 3.1 a file called `coord` in the working directory is no longer read automatically; use `crest coord [OPTIONS]` for it.
 The different command line `[OPTIONS]` can be found in the [**Keyword Documentation** {{site.data.icons.book}}]({{site.baseurl}}/page/documentation/keywords.html).
 {: .text-justify }
 

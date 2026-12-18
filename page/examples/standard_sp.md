@@ -108,7 +108,7 @@ one method are meaningful.
 
 | Command | Method | Total energy / *E*<sub>h</sub> |
 |---|---|---|
-| `crest struc.xyz --sp --gfnff` | GFN-FF | −1.6635550511 |
+| `crest struc.xyz --sp --gfnff` | GFN-FF | −1.6635550474 |
 | `crest struc.xyz --sp --gfn0` | GFN0-xTB | −14.0598810473 |
 | `crest struc.xyz --sp --gfn1` | GFN1-xTB | −15.3599451413 |
 | `crest struc.xyz --sp --gfn2` | GFN2-xTB | −14.5574960501 |
@@ -130,7 +130,7 @@ contribution is included in the reported total energy:
 | Setting | Total energy / *E*<sub>h</sub> |
 |---|---|
 | gas phase | −14.5574960501 |
-| `--alpb h2o` | −14.5641381114 |
+| `--alpb h2o` | −14.5641381113 |
 
 The difference of −4.17 kcal/mol is the (electrostatic plus nonpolar) solvation
 contribution for this conformer. The active model is echoed in the *Calculation info* block

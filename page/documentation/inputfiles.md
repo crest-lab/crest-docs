@@ -193,6 +193,15 @@ For more information on the CREGEN procedure see our recent publication in *J Ch
 {% include kv.html obj=site.data.inputkv.cregen %}
 
 ---
+## `[thermo]` block
+The `[thermo]` block collects the settings for frequency-based thermochemistry, i.e., the
+$$\overline{S}$$<sub>msRRHO</sub> average of the entropy mode and `--rrhoav`, and the `--thermo` tool.
+Most keys have a command line equivalent, see the
+[**Entropy Mode Settings** <i class='fa-solid fa-book'></i>]({{site.baseurl}}/page/documentation/keywords.html#entropy-mode-settings).
+
+{% include kv.html obj=site.data.inputkv.thermo %}
+
+---
 ## `[ttconf]` block
 <span class="label label-green">CREST 3.1</span>
 

@@ -109,7 +109,7 @@ Initiate the conformational entropy calculation in CREST by
 {% capture toml_ent %}
 # This is a CREST input file
 input   = "struc.xyz"
-runtype = "imtd-smtd"
+runtype = "entropy"
 threads = 4
 
 [calculation]

@@ -35,7 +35,9 @@ general:
        - "`md`,`mtd`,`dynamics`,`metadynamics` - perform a (meta)dynamics simulation."
        - "`imtd-gc` - Standard conformational sampling algo based on metadynamics"
        - "`nci-mtd`,`nci` - perform sampling with a wall potential (NCI_MTD workflow)"
-       - "`entropy`,`imtd-smtd` - perform extensive sampling targeting configurational entropy"
+       - "`imtd-smtd`,`smtd_search` - iMTD-sMTD conformational sampling, same as `--v4`"
+       - "`entropy`,`entropy_search` - perform extensive sampling targeting configurational entropy,
+          same as `--entropy`"
        - "`cregen`,`sort` - <span class='label label-green'>CREST 3.1</span>
           run the CREGEN ensemble sorting/filtering as a standalone step"
        - "`basinhopping`,`bh` - <span class='label label-green'>CREST 3.1</span>
@@ -441,6 +443,61 @@ cregen:
        Try to determine nuclear equivalencies from the ensemble, e.g. for NMR applications.
        Specify as *boolean*
 
+
+
+thermo:
+
+   - comm: "`fscal`, `freq_scal`"
+     descript: >
+       Frequency scaling factor. Specify as *real*. Default: 1.0
+
+   - comm: "`sthr`, `freq_interpol`"
+     descript: >
+       Rotor cutoff (RR-HO interpolation threshold) in cm<sup>-1</sup>. Specify as *real*.
+       Default: 25.0, or 100.0 with `entropy_model = "truhlar"`
+
+   - comm: "`ithr`, `freq_ithr`, `freq_invert`"
+     descript: >
+       Imaginary mode cutoff in cm<sup>-1</sup>; imaginary modes above it are inverted.
+       Specify as *real*. Default: -50.0
+
+   - key: trange
+     descript: >
+       Temperature range for the thermochemistry printout, `[from, to]` or `[from, to, step]`
+       in K. Specify as an *array* of *real*s.
+
+   - key: tstep
+     descript: >
+       Step of the temperature range in K. Specify as *real*.
+
+   - comm: "`entropy_model`, `svib_model`"
+     descript: >
+       <span class='label label-green'>CREST 3.1</span>
+       Treatment of low-frequency modes in the vibrational entropy. Specify as *string*:
+       `"grimme"` (default, interpolation to a free rotor) or `"truhlar"` (frequency cutoff).
+
+   - key: bhess_ref
+     descript: >
+       <span class='label label-green'>CREST 3.1</span>
+       Reference structure for $$\overline{S}$$<sub>msRRHO</sub> in the entropy mode and `--rrhoav`.
+       Specify as *boolean* or *string*: `true` (default) uses the input structure,
+       `false` uses the most populated conformer of the ensemble, and a file name reads the reference
+       from that file. Equivalent to `--ref <FILE>` and `--noref`.
+
+   - key: ref_hess
+     descript: >
+       <span class='label label-green'>CREST 3.1</span>
+       Hessian of the reference structure. Specify as *string*: `"bhess"` (default,
+       RMSD-biased Hessian that keeps the reference within 0.1 Å of the given geometry) or
+       `"ohess"` (tight optimization at the current level and regular Hessian; a warning is
+       printed if the optimized structure deviates by more than 0.1 Å RMSD).
+       Equivalent to `--refhess`.
+
+   - key: avbhess
+     descript: >
+       <span class='label label-green'>CREST 3.1</span>
+       Use RMSD-biased Hessians also for all conformers in the $$\overline{S}$$<sub>msRRHO</sub>
+       average. Specify as *boolean*. Default: false. Equivalent to `--avbhess`.
 
 
 basinhopping:

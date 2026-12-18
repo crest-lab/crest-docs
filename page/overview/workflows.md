@@ -110,7 +110,7 @@ converged conformational entropy.
 After convergence this requires only two additional steps (outlined as the gray boxes in the figure), which are an extrapolation of the entropy based on the iterations of sMTD-iMTD and an averaged thermostatistical contribution $$\overline{S}_\text{msRRHO}$$. 
 {: .text-justify }
 
-{% include note.html content="The iMTD-sMTD workflow is more costly than iMTD-GC and hence NOT the default runtype of CREST. The workflow can be used for conformational searches with the command `--v4` or for entropy calculations with the keyword `--entropy`" %}
+{% include note.html content="The iMTD-sMTD workflow is more costly than iMTD-GC and hence NOT the default runtype of CREST. The workflow can be used for conformational searches with the command `--v4` or for entropy calculations with the keyword `--entropy`. Only `--entropy` performs the entropy evaluation and extrapolation; `--v4` instead samples the terminal X-H rotors after the static metadynamics." %}
 
 
 

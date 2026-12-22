@@ -82,7 +82,7 @@ export FC=ifx CC=icx
 ## Install via CMake
 
 CMake is one of the most widely used multiplatform build systems.
-Starting with CREST 3.0, we will focus primarily on this build, although the Meson build may still be used.
+CREST can be built with CMake (version 3.17 or newer) or with Meson; both builds are tested, with the GNU 14 and Intel oneAPI 2025.3 compilers.
 
 It can be used with [Ninja {{site.data.icons.github}}](https://github.com/ninja-build/ninja) or the regular `make` as a backend.
 CMake can be installed in different ways. For example from the [official website](https://cmake.org/install/), or via `pip`
@@ -100,12 +100,16 @@ cmake -B _build
 Further arguments can be added to this command if you wish to customize the build.
 Information about the subprojects is given on the programs [repository page {{site.data.icons.github}}](https://github.com/crest-lab/crest/tree/master/subprojects).
 
-Optional feature flags (add to the `cmake -B _build` command):
+Feature flags (add to the `cmake -B _build` command):
 
-| Flag | Effect |
-|---|---|
-| `-DWITH_GXTB=ON` | Enable g-xTB via tblite (also requires `-DWITH_TBLITE=ON`) |
-| `-DWITH_FMLIP_RELAY=ON` | Enable ML potential interface via fmlip-relay |
+| Flag | Default | Effect |
+|---|---|---|
+| `-DWITH_GXTB=ON` | off | Enable g-xTB via tblite (also requires `-DWITH_TBLITE=ON`) |
+| `-DWITH_FMLIP_RELAY=OFF` | on | Disable the ML potential interface via fmlip-relay |
+| `-DSTATICBUILD=ON` | off | Attempt to link everything statically |
+
+The other components (`WITH_TBLITE`, `WITH_GFNFF`, `WITH_GFN0`, `WITH_TOMLF`, `WITH_LIBPVOL`, `WITH_LWONIOM`, `WITH_TESTS`) are on by default.
+The fmlip-relay interface only provides the Fortran side; the Python package with the ML potentials is installed separately with `pip install ./subprojects/fmlip_relay`.
 
 Then build the project with
 ```bash
@@ -118,7 +122,7 @@ Unit tests can be run via
 make test -C _build
 ```
 
-{% include tip.html content="CREST 3.1 adds several new git submodules (<code>mctc-lib</code>, <code>mstore</code>, <code>multicharge</code>, <code>s-dftd3</code>). After cloning or pulling, run <code>git submodule update --init --recursive</code> to ensure all dependencies are present." %}
+{% include tip.html content="CREST 3.1 adds several new git submodules (<code>mctc-lib</code>, <code>mstore</code>, <code>multicharge</code>, <code>s-dftd3</code>, <code>ddx</code>, <code>test-drive</code>). After cloning or pulling, run <code>git submodule update --init --recursive</code> to ensure all dependencies are present." %}
 
 
 ---
@@ -152,15 +156,29 @@ This will prepare the directory `_build` in which the program will be compiled.
 
 {% include tip.html content="To build a fully static binary, add <code>-Dstatic=true</code> to the Meson setup command. This attempts to link OpenMP and LAPACK runtimes statically and is useful for deployment on clusters without matching system libraries." %}
 
-The optional features listed for the CMake build have Meson counterparts (add to the `meson setup _build` command):
+The feature flags listed for the CMake build have Meson counterparts (add to the `meson setup _build` command):
 
-| Flag | Effect |
-|---|---|
-| `-Dgxtb=true` | Enable g-xTB via tblite (also requires `-Dtblite=enabled`) |
-| `-Dfmlip-relay=enabled` | Enable ML potential interface via fmlip-relay |
+| Flag | Default | Effect |
+|---|---|---|
+| `-Dgxtb=true` | `false` | Enable g-xTB via tblite (also requires `-Dtblite=enabled`) |
+| `-Dfmlip-relay=disabled` | `auto` | Disable the ML potential interface via fmlip-relay |
+
+For the Intel compilers a native file is provided, which is used instead of the `FC` and `CC` variables:
+```bash
+source /opt/intel/oneapi/setvars.sh
+meson setup _build --native-file config/intel-llvm.ini -Dlapack=mkl
+```
 
 If the setup was successful, initiate the build (still in the same directory) with
 ```bash
 ninja -C _build
 ```
-
+The binary is then found at `_build/crest`.
+The unit tests of CREST can be run via
+```bash
+meson test -C _build --suite crest
+```
+To install the program to a directory of your choice, add `--prefix=<path>` to the setup command and run
+```bash
+meson install -C _build
+```

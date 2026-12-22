@@ -55,7 +55,7 @@ a new member of the GFN family, can now be used from CREST, either through the p
 - Numerical gradients are delegated to g-xTB's own implementation, which avoids repeatedly
   reinitializing the calculator.
 
-{% include warning.html content="The default build only supports g-xTB through the static <code>xtb</code> binary (available <a href='https://github.com/grimme-lab/g-xtb'>here</a>), which is slow because of the system-call infrastructure. The tblite path is prepared and can be enabled at compile time, but the shipped tblite 0.7.0 does <b>not</b> implement g-xTB yet, so it will only become the default once g-xTB is released there. A static CREST binary with tblite/g-xTB is [available on request <i class='fa-solid fa-envelope'></i>](mailto:research@philipp-pracht.de)." %}
+{% include warning.html content="The default build only supports g-xTB through the static <code>xtb</code> binary (available <a href='https://github.com/grimme-lab/g-xtb'>here</a>), which is slow because of the system-call infrastructure. The tblite path is prepared and can be enabled at compile time, but the shipped tblite 0.8.0 does <b>not</b> implement g-xTB yet, so it will only become the default once g-xTB is released there. A static CREST binary with tblite/g-xTB is [available on request <i class='fa-solid fa-envelope'></i>](mailto:research@philipp-pracht.de)." %}
 
 ---
 
@@ -288,9 +288,14 @@ memory-intensive. It is replaced by a lightweight file-based checkpoint:
 
 - A small plain-text `crest.restart` file records only the **stage name** (`mtd_loop`,
   `post_collect`, `entropy_smtd`, ...) and the **last written ensemble file**.
-- Checkpoints are written at every stage boundary of the iMTD-GC and entropy-mode workflows.
+- Checkpoints are written at every stage boundary of the iMTD-GC (`--imtdgc`), iMTD-sMTD
+  (`--v4`) and entropy-mode (`--entropy`) workflows.
 - Re-issuing the same command in the same directory resumes the run: CREST reports what was
   completed, skips the finished stages and reuses the last dumped ensemble.
+- A checkpoint is only used by the workflow that wrote it; a `--v4` checkpoint is ignored by
+  `--entropy` and *vice versa*.
+- When `--v4` or `--entropy` restart the search by themselves from a newly found lower
+  conformer, the checkpoint is deleted and written anew as the repeated search proceeds.
 - Checkpointing is active by default and can be switched off with `--norestart`.
 
 [Read the restart guide {{ site.data.icons.aright }}]({{site.baseurl}}/page/examples/restart.html){: .btn .btn-blue }

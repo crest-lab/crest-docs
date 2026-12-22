@@ -5,7 +5,7 @@ parent: "Sampling Applications"
 grand_parent: "Examples and Guides"
 nav_order: 6
 toc: false
-summary: "How to resume an interrupted iMTD-GC or entropy-mode conformational search from its last checkpoint."
+summary: "How to resume an interrupted iMTD-GC, iMTD-sMTD or entropy-mode conformational search from its last checkpoint."
 permalink: /page/examples/restart.html
 ---
 
@@ -24,8 +24,8 @@ permalink: /page/examples/restart.html
 Conformational searches can run for a long time, and a run that is killed by a
 walltime limit, a node failure, or a stray <kbd>Ctrl</kbd>+<kbd>C</kbd> used to mean
 starting over from scratch.
-Since CREST 3.1, the [iMTD-GC]({{site.baseurl}}/page/overview/workflows.html#imtd-gc-algorithm)
-and the [entropy mode]({{site.baseurl}}/page/examples/entropy.html) workflows write a small
+Since CREST 3.1, the [iMTD-GC]({{site.baseurl}}/page/overview/workflows.html#imtd-gc-algorithm) (`--imtdgc`),
+the iMTD-sMTD (`--v4`) and the [entropy mode]({{site.baseurl}}/page/examples/entropy.html) (`--entropy`) workflows write a small
 checkpoint file called `crest.restart` at every stage boundary of the algorithm.
 {: .text-justify }
 
@@ -56,11 +56,17 @@ The `stage` entry is the important one. It can take the following values:
 | `mtd_trj` | an MTD trajectory was written, but its (re-)optimization is incomplete |
 | `mtd_loop` | an MTD iteration finished completely, including sorting |
 | `post_collect` | the MTD loop is done and all ensembles were collected and sorted |
-| `entropy_smtd` | entropy mode only: the static MTD (sMTD) part has finished |
+| `entropy_smtd` | `--v4` and `--entropy` only: the MTD loop and the collection are done, and the static MTD (sMTD) iterations have started. The entry is updated after each sMTD iteration |
 | `done` | the run completed; the file is removed |
 
 Because the checkpoint refers to files in the working directory, a restart **must** be
 started from the same directory as the original run, with the same input structure.
+{: .text-justify }
+
+The `runtype` entry identifies the workflow that wrote the checkpoint (`2` for iMTD-GC,
+`22` for `--v4`, `222` for `--entropy`). A checkpoint is only used by the same workflow:
+a `crest.restart` file written by `--v4` is ignored by `--entropy` and by `--imtdgc`, and
+*vice versa*, and the run starts from the beginning.
 {: .text-justify }
 
 {% include important.html content="Do not edit <code>crest.restart</code> by hand and do not delete the <code>.cre_*.xyz</code> backup files. If the ensemble file referenced by <code>last_file</code> is missing, CREST will stop with an error and ask you to delete <code>crest.restart</code> and start over." %}
@@ -114,6 +120,25 @@ checkpoint is left behind for the next calculation in that directory.
 {: .text-justify }
 
 {% include note.html content="The restart resumes at the granularity of the algorithm's stages. Work done <i>within</i> an unfinished stage (for example, the multilevel optimization of a trajectory that was interrupted halfway) is repeated. If the interruption happened after the MTD loop, at the <code>post_collect</code> stage, CREST picks up directly at the final optimization steps." %}
+
+---
+
+## Restarts in `--v4` and `--entropy`
+
+The two iMTD-sMTD based workflows use the same checkpoints as iMTD-GC for the metadynamics
+loop, plus the `entropy_smtd` stage for the static metadynamics that follow it.
+Two points differ from iMTD-GC:
+{: .text-justify }
+
+- A run that is resumed at the `entropy_smtd` stage does not repeat the metadynamics loop
+  and the collection of the ensembles. The static MTD iterations themselves start again
+  with the first iteration.
+- If the static MTDs (or, in `--v4`, the X-H rotor sampling) find a conformer below the
+  current minimum, CREST restarts the search from this structure by itself. The checkpoint
+  is deleted at this point, since it refers to files of the discarded round, and new
+  checkpoints are written as the repeated search proceeds. A job that is killed directly
+  after such an internal restart therefore resumes at an earlier stage than the output
+  might suggest, or starts from the beginning if no new checkpoint was written yet.
 
 ---
 

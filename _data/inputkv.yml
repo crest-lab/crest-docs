@@ -63,6 +63,13 @@ general:
        Activate/Deactivate topology checks.<br>
        Specify as *boolean* (`true`/`false`)
 
+   - key: extxyz
+     descript: >
+       <span class='label label-green'>CREST 3.1</span>
+       Write `.xyz` output files in the extended XYZ format (`true`, default) or with the
+       plain comment line (`false`), same as `--extxyz`/`--noextxyz`.<br>
+       Specify as *boolean* (`true`/`false`)
+
 
 calculation:
 

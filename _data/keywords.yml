@@ -69,6 +69,16 @@ general:
       completed stage. See
       [Example: Restarting a Conformational Search](../examples/restart.html).
 
+  - comm: "`--extxyz`, `--noextxyz`"
+    descript: >
+      <span class='label label-green'>CREST 3.1</span>
+      Write ensembles, optimized structures and trajectories in the
+      [extended XYZ format](./coords.html#the-extended-xyz-extxyz-format) [default],
+      or with the plain XYZ comment line that contains only the energy.
+      Periodic structures are always written in the extended format.
+      The default can be preset with the environment variable `CREST_EXTXYZ`
+      (`1` or `0`), which the flags overrule.
+
   - cmd: "--legacy"
     descript: >
       <span class='label label-green'>CREST 3.0</span>

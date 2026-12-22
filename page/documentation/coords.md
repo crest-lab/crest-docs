@@ -230,6 +230,25 @@ extxyz_units = "ev"   # write extxyz energies in eV instead of Hartree
 {% endcapture %}
 {% include codecell.html content=extxyz_units_toml style="font-size:12px" %}
 
+### Switching the extxyz output off
+
+By default, the `.xyz` files written by CREST (ensembles, optimized structures and
+trajectories) are in the extended format. The plain XYZ format, with only the energy
+in the comment line, is restored in one of three ways:
+{: .text-justify }
+
+| Setting | Where |
+|---|---|
+| `--noextxyz` | command line (`--extxyz` selects the extended format) |
+| `extxyz = false` | root level of a [TOML input file]({{site.baseurl}}/page/documentation/inputfiles.html) |
+| `CREST_EXTXYZ=0` | environment variable, a preset for all runs |
+
+The environment variable accepts `1`, `true`, `yes`, `on` and `0`, `false`, `no`, `off`.
+It only sets the default; the command line flags and the TOML key take precedence.
+{: .text-justify }
+
+{% include note.html content="Periodic structures are always written in the extended format, since the plain one can not store the lattice. A file with the <b>.extxyz</b> extension is always written in the extended format as well." %}
+
 ---
 ## Ensemble and Trajectory Files
 
